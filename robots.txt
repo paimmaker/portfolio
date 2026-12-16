@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paimmaker.com.br/sitemap.xml

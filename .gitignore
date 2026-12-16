@@ -1,0 +1,5 @@
+.wrangler/
+.netlify/
+*.log
+.env*
+node_modules/
