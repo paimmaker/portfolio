@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de proposta — PAIM.</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://api.fontshare.com https://fonts.googleapis.com; font-src 'self' data: https://cdn.fontshare.com https://api.fontshare.com https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="theme-color" content="#070606" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=boska@400,401,500,501&f[]=general-sans@400,500,600&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <link rel="stylesheet" href="/assets/css/orcamento.css?v=2" />
+  <script src="/assets/js/orc-core.js?v=1" defer></script>
+  <script src="/assets/js/orcamento-criar.js?v=2" defer></script>
+</head>
+<body class="orc">
+  <header class="otop">
+    <a href="/" class="otop__logo" aria-label="Thiago Paim — portfólio">PAIM<i>.</i></a>
+    <span class="otop__num mono">Gerador de proposta · uso interno</span>
+  </header>
+
+  <main class="gen">
+    <div class="gen__head">
+      <h1 class="gen__title">Nova <span class="serif">proposta</span></h1>
+      <p class="gen__intro">Preencha, confira a prévia e mande o link para o cliente. Tudo fica dentro do próprio link: nada é salvo em servidor. O rascunho fica guardado só neste aparelho.</p>
+    </div>
+
+    <div class="gen__grid">
+      <form class="gen__form" id="f" autocomplete="off" novalidate>
+        <section class="gbox">
+          <div class="gbox__h"><h2>Cliente &amp; projeto</h2><span class="mono">01</span></div>
+          <div class="grow">
+            <div class="gf"><label for="c">Cliente *</label><input id="c" name="c" maxlength="120" placeholder="Ex.: RF Cars" required /></div>
+            <div class="gf"><label for="n">Nº da proposta</label><input id="n" name="n" maxlength="40" /></div>
+          </div>
+          <div class="gf"><label for="p">Projeto *</label><input id="p" name="p" maxlength="140" placeholder="Ex.: Filme comercial · Porsche 911 GT3" required /></div>
+          <div class="gf">
+            <label for="k">Tipo de projeto</label>
+            <select id="k" name="k"></select>
+            <small>Define o vídeo de fundo e as referências que o cliente vê.</small>
+          </div>
+        </section>
+
+        <section class="gbox">
+          <div class="gbox__h"><h2>Mensagem</h2><span class="mono">02</span></div>
+          <div class="gf"><label for="m">Texto de abertura</label><textarea id="m" name="m" maxlength="1200"></textarea></div>
+        </section>
+
+        <section class="gbox">
+          <div class="gbox__h"><h2>Entregáveis</h2><button type="button" class="glink-btn" id="sugerir">Usar sugestões do tipo</button></div>
+          <div class="gf"><label for="e">Um por linha</label><textarea id="e" name="e" maxlength="4000"></textarea></div>
+        </section>
+
+        <section class="gbox">
+          <div class="gbox__h"><h2>Datas &amp; local</h2><span class="mono">04</span></div>
+          <div class="grow--3 grow">
+            <div class="gf"><label for="l">Local</label><input id="l" name="l" maxlength="120" placeholder="Varginha · MG" /></div>
+            <div class="gf"><label for="d">Captação</label><input id="d" name="d" maxlength="120" placeholder="20 de janeiro" /></div>
+            <div class="gf"><label for="z">Entrega</label><input id="z" name="z" maxlength="120" placeholder="Até 10 dias após" /></div>
+          </div>
+          <div class="grow">
+            <div class="gf"><label for="val">Proposta válida até</label><input id="val" name="val" type="date" /></div>
+            <div class="gf"><label for="t">Data da proposta</label><input id="t" name="t" type="date" /></div>
+          </div>
+        </section>
+
+        <section class="gbox">
+          <div class="gbox__h"><h2>Observações</h2><span class="mono">05</span></div>
+          <div class="gf"><label for="o">Opcional</label><textarea id="o" name="o" maxlength="1200" placeholder="Ex.: deslocamento incluso até 100 km de Varginha."></textarea></div>
+        </section>
+
+        <section class="gbox">
+          <div class="gbox__h"><h2>Editar uma proposta enviada</h2><span class="mono">↺</span></div>
+          <div class="gimport">
+            <div class="gf gf--grow"><label for="imp">Cole o link aqui</label><input id="imp" placeholder="https://paimmaker.com.br/orcamento/#p=..." /></div>
+            <button type="button" class="btn btn--ghost btn--sm" id="carregar">Carregar</button>
+          </div>
+        </section>
+      </form>
+
+      <aside class="gen__side">
+        <div class="gout">
+          <span class="mono">Link da proposta</span>
+          <code class="gout__link" id="link">Preencha cliente e projeto</code>
+          <div class="gout__btns">
+            <a class="btn btn--red" id="enviar" href="#" target="_blank" rel="noopener">Enviar no WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <button type="button" class="btn btn--ghost btn--sm" id="copiar">Copiar link</button>
+            <a class="btn btn--ghost btn--sm" id="abrir" href="#" target="_blank" rel="noopener">Abrir proposta</a>
+            <button type="button" class="btn btn--ghost btn--sm" id="nova">Começar nova proposta</button>
+          </div>
+          <p class="gout__msg" id="msg" aria-live="polite"></p>
+        </div>
+
+        <div class="gprev">
+          <div class="gprev__bar mono"><span>Prévia</span><span>como o cliente vê</span></div>
+          <iframe id="prev" title="Prévia da proposta" src="/orcamento/" loading="lazy"></iframe>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
